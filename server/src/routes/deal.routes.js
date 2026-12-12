@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import * as controller from '../controllers/deal.controller.js';
-import { authenticate } from '../middleware/auth.js';
+import { authenticate, staffOnly } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import {
   createDealSchema,
@@ -11,7 +11,7 @@ import {
 } from '../validators/deal.validator.js';
 
 const router = Router();
-router.use(authenticate);
+router.use(authenticate, staffOnly);
 
 // Fixed paths first so "summary" and "pipeline" are not read as ids.
 router.get('/', validate(listQuerySchema, 'query'), controller.list);

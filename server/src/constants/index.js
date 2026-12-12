@@ -1,6 +1,17 @@
 export const ROLES = Object.freeze({
   SALES_REP: 'sales_rep',
   SALES_MANAGER: 'sales_manager',
+  ADMIN: 'admin',
+  CLIENT: 'client',
+});
+
+/** The roles that work inside the sales workflow today. Admin and client get their own areas later. */
+export const STAFF_ROLES = Object.freeze([ROLES.SALES_REP, ROLES.SALES_MANAGER]);
+
+export const APPROVAL_STATUS = Object.freeze({
+  APPROVED: 'approved',
+  PENDING: 'pending',
+  REJECTED: 'rejected',
 });
 
 export const AUTH_COOKIE = 'nexus_token';

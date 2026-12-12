@@ -1,6 +1,5 @@
-
 import mongoose from 'mongoose';
-import { ROLES } from '../constants/index.js';
+import { APPROVAL_STATUS, ROLES } from '../constants/index.js';
 
 const userSchema = new mongoose.Schema(
   {
@@ -16,6 +15,16 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: Object.values(ROLES), default: ROLES.SALES_REP, required: true },
     isActive: { type: Boolean, default: true },
+
+    // Staff accounts need an admin's approval before they can sign in.
+    // Accounts created before approvals existed count as approved.
+    approvalStatus: {
+      type: String,
+      enum: Object.values(APPROVAL_STATUS),
+      default: APPROVAL_STATUS.APPROVED,
+      required: true,
+    },
+    lastLoginAt: { type: Date },
 
     // Password reset fields
     passwordResetTokenHash: { type: String, select: false, default: undefined },

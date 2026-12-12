@@ -1,12 +1,12 @@
 import { Router } from 'express';
 import * as controller from '../controllers/proposal.controller.js';
-import { authenticate } from '../middleware/auth.js';
+import { authenticate, staffOnly } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { idParam } from '../validators/deal.validator.js';
 import { createProposalSchema, pdfQuery, proposalListQuery } from '../validators/proposal.validator.js';
 
 const router = Router();
-router.use(authenticate);
+router.use(authenticate, staffOnly);
 
 router.get('/', validate(proposalListQuery, 'query'), controller.list);
 router.post('/', validate(createProposalSchema), controller.create);

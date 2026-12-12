@@ -8,7 +8,9 @@
     "start": "node src/server.js",
     "seed:manager": "node src/scripts/seedManager.js",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
-    "backup:data": "node src/scripts/exportData.js"
+    "backup:data": "node src/scripts/exportData.js",
+    "seed:admin": "node src/scripts/seedAdmin.js",
+    "migrate:2-1": "node src/scripts/migrate-step-2-1.js"
   },
   "jest": {
     "testEnvironment": "node",

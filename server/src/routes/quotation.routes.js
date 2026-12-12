@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { ROLES } from '../constants/index.js';
 import * as controller from '../controllers/quotation.controller.js';
-import { authenticate, authorize } from '../middleware/auth.js';
+import { authenticate, authorize, staffOnly } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { idParam } from '../validators/deal.validator.js';
 import {
@@ -14,7 +14,7 @@ import {
 } from '../validators/quotation.validator.js';
 
 const router = Router();
-router.use(authenticate);
+router.use(authenticate, staffOnly);
 
 const id = validate(idParam, 'params');
 const manager = authorize(ROLES.SALES_MANAGER);

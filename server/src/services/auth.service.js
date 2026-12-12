@@ -1,4 +1,3 @@
-
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'node:crypto';
@@ -6,6 +5,7 @@ import { env } from '../config/env.js';
 import { ROLES } from '../constants/index.js';
 import { User } from '../models/User.js';
 import { ApiError } from '../utils/ApiError.js';
+import { canAuthenticate } from '../utils/accountStatus.js';
 import { sendPasswordResetEmail } from './email.service.js';
 
 const DUMMY_HASH = bcrypt.hashSync('not-a-real-password', env.BCRYPT_ROUNDS);
@@ -37,10 +37,12 @@ export async function login({ email, password }) {
   const user = await User.findOne({ email }).select('+passwordHash');
   const valid = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
 
-  if (!user || !valid || !user.isActive) {
+  // One generic message for every failure, so the response never says which part was wrong.
+  if (!user || !valid || !canAuthenticate(user)) {
     throw ApiError.unauthorized('Incorrect email or password');
   }
 
+  await User.updateOne({ _id: user._id }, { $set: { lastLoginAt: new Date() } }, { timestamps: false });
   return user;
 }
 
