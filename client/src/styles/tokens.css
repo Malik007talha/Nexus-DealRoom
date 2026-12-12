@@ -1,0 +1,39 @@
+/* "Verdigris" design tokens. One brand colour, neutrals tinted toward it. */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f8f7;
+  --surface: #ffffff;
+  --surface-2: #f0f3f2;
+  --border: #e1e6e4;
+  --text: #14201d;
+  --muted: #5b6b67;
+  --primary: #1f6f5c;
+  --primary-hover: #185a4a;
+  --primary-fg: #ffffff;
+  --primary-soft: #e3f0ec;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --success: #1b7a43;
+  --success-soft: #e2f3e8;
+  --shadow-modal: 0 12px 32px rgb(20 32 29 / 0.18);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1413;
+  --surface: #161c1b;
+  --surface-2: #1c2423;
+  --border: #26302e;
+  --text: #e6ecea;
+  --muted: #8fa09b;
+  --primary: #4fb39b;
+  --primary-hover: #66c4ad;
+  --primary-fg: #08120f;
+  --primary-soft: #1a2e29;
+  --danger: #f2877f;
+  --danger-soft: #2f1d1b;
+  --success: #6bcb93;
+  --success-soft: #16291f;
+  --shadow-modal: 0 12px 32px rgb(0 0 0 / 0.5);
+}
